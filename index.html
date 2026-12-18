@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plinth Works</title>
+    <meta
+      name="description"
+      content="Plinth, a rock-solid base for professional web apps and internal tools."
+    />
+    <meta name="theme-color" content="#e8590c" />
+    <meta property="og:title" content="Plinth Works" />
+    <meta
+      property="og:description"
+      content="Plinth, a rock-solid base for professional web apps and internal tools."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://plinthworks.dev/" />
+    <meta property="og:image" content="https://plinthworks.dev/assets/plinth-works-500.png" />
+    <link rel="canonical" href="https://plinthworks.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/assets/plinth-works.svg" />
+    <link rel="apple-touch-icon" href="/assets/plinth-works-500.png" />
+    <style>
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("/assets/space-grotesk-latin-600-normal.woff2") format("woff2");
+        font-weight: 600;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: light;
+        --orange: #e8590c;
+        --cream: #fff4e6;
+        --ink: #1e2124;
+        --ink-soft: #55504a;
+        --line: #e3d2bd;
+        /* How far each step of the plinth sticks out past the one above it. */
+        --step: clamp(0.75rem, 5vw, 4rem);
+        --column: 38rem;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        background: var(--orange);
+        color: var(--ink);
+        font: 1.0625rem / 1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+
+      /* The page is the logo, scaled up: the P stands on cream steps that widen down to the ground. */
+      .step {
+        background: var(--cream);
+        margin-inline: auto;
+        padding: clamp(2rem, 6vw, 3.25rem) var(--step);
+      }
+      /* The padding grows with the step, so the text keeps one left edge all the way down. */
+      .step > * {
+        margin-inline: auto;
+        max-width: var(--column);
+      }
+      .top {
+        width: min(100% - var(--step) * 2, calc(var(--column) + var(--step) * 2));
+      }
+      .middle {
+        padding-inline: calc(var(--step) * 1.5);
+        width: min(100% - var(--step), calc(var(--column) + var(--step) * 4));
+      }
+      .ground {
+        padding-inline: calc(var(--step) * 2);
+        width: 100%;
+      }
+      /* Overlap by a pixel, so no orange shows through between steps. */
+      .middle,
+      .ground {
+        margin-top: -1px;
+      }
+
+      .letter {
+        display: block;
+        /* Lines the P's stem up with the text below it. */
+        width: min(100% - var(--step) * 4, var(--column));
+        margin-inline: auto;
+        padding-top: clamp(2.5rem, 9vh, 6rem);
+      }
+      .letter svg {
+        display: block;
+        height: clamp(9rem, 34vh, 19rem);
+        margin-bottom: -1px;
+      }
+
+      h1,
+      h2 {
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 9vw, 4rem);
+      }
+      h2 {
+        font-size: clamp(1.75rem, 5vw, 2.25rem);
+      }
+      p {
+        margin-top: 1rem;
+        text-wrap: pretty;
+      }
+      .note {
+        color: var(--ink-soft);
+      }
+
+      ul {
+        list-style: none;
+        margin-top: 1.5rem;
+        padding: 0;
+      }
+      li {
+        border-top: 1px solid var(--line);
+        padding-block: 0.625rem;
+      }
+      li:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-top: 1.5rem;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: var(--orange);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.25em;
+      }
+      a:hover {
+        text-decoration-thickness: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        align-items: center;
+      }
+      .button {
+        background: var(--ink);
+        color: var(--cream);
+        padding: 0.625rem 1.125rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .button:hover {
+        background: #000;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 3rem;
+        padding-top: 1.25rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="letter" aria-hidden="true">
+      <svg viewBox="15 7 20.25 25">
+        <path
+          fill="#fff4e6"
+          fill-rule="evenodd"
+          d="M15 7H26.5A8.75 8.75 0 0 1 26.5 24.5H22V32H15ZM22 13V18.5H26A2.75 2.75 0 0 0 26 13Z"
+        />
+      </svg>
+    </div>
+
+    <header class="step top">
+      <h1>Plinth Works</h1>
+    </header>
+
+    <main>
+      <section class="step middle" aria-labelledby="plinth">
+        <h2 id="plinth">Plinth</h2>
+        <p>
+          A plinth is the base a statue or column stands on. Professional web apps and internal tools need one
+          too, and it's the same work every time. Plinth is that base, already built.
+        </p>
+        <ul>
+          <li>Sign-in with OAuth accounts, such as Google</li>
+          <li>Roles, API keys and separate workspaces (multi-tenancy)</li>
+          <li>A record of who changed what, and when</li>
+          <li>Async Python and Postgres in back, React in front</li>
+          <li>Easy for humans and AI agents to understand and build on</li>
+        </ul>
+        <p class="note">Plinth will be open source. The code isn't public yet.</p>
+      </section>
+
+      <section class="step ground" aria-labelledby="derby">
+        <h2 id="derby">Junk Drawer Derby</h2>
+        <img
+          class="scene"
+          src="/assets/derby-rivals.svg"
+          width="96"
+          height="48"
+          alt="Derby's racers: a rubber duck, a witch doll, a teddy bear, a robot and a dinosaur in an open drawer"
+        />
+        <p>
+          The first app built on Plinth. You make a soap-box car out of junk-drawer toys and race it. The race
+          simulator is a toy; what's underneath is a rock-solid base... a plinth!
+        </p>
+        <p class="links">
+          <a class="button" href="https://derby.plinthworks.dev/built-on-plinth">See how it's built</a>
+          <a href="https://derby.plinthworks.dev/">Play it</a>
+          <span class="note">Playing is by invitation for now.</span>
+        </p>
+        <footer>
+          <a href="https://github.com/plinthworks-dev">Plinth Works on GitHub</a>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
