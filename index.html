@@ -35,6 +35,8 @@
         --ink: #1e2124;
         --ink-soft: #55504a;
         --line: #e3d2bd;
+        --paper: #f6efe3;
+        --paper-line: #e9dfcd;
         /* How far each step of the plinth sticks out past the one above it. */
         --step: clamp(0.75rem, 5vw, 4rem);
         --column: 38rem;
@@ -46,12 +48,16 @@
       }
 
       body {
-        background: var(--orange);
+        background: var(--paper);
         color: var(--ink);
         font: 1.0625rem / 1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       }
 
-      /* The page is the logo, scaled up: the P stands on cream steps that widen down to the ground. */
+      /* The top of the page is the logo, scaled up: the P on its two cream steps, with orange all round. */
+      .logo {
+        background: var(--orange);
+        padding-bottom: clamp(2.5rem, 9vh, 6rem);
+      }
       .step {
         background: var(--cream);
         margin-inline: auto;
@@ -69,14 +75,21 @@
         padding-inline: calc(var(--step) * 1.5);
         width: min(100% - var(--step), calc(var(--column) + var(--step) * 4));
       }
-      .ground {
-        padding-inline: calc(var(--step) * 2);
-        width: 100%;
-      }
-      /* Overlap by a pixel, so no orange shows through between steps. */
-      .middle,
-      .ground {
+      /* Overlap by a pixel, so no orange shows through between the steps. */
+      .middle {
         margin-top: -1px;
+      }
+      /* Derby's own look: the graph paper its drawings sit on in the game. */
+      .derby {
+        background-image:
+          linear-gradient(var(--paper-line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+        background-size: 18px 18px;
+        padding: clamp(2.5rem, 8vw, 4.5rem) calc(var(--step) * 2);
+      }
+      .derby > * {
+        margin-inline: auto;
+        max-width: var(--column);
       }
 
       .letter {
@@ -172,38 +185,41 @@
     </style>
   </head>
   <body>
-    <div class="letter" aria-hidden="true">
-      <svg viewBox="15 7 20.25 25">
-        <path
-          fill="#fff4e6"
-          fill-rule="evenodd"
-          d="M15 7H26.5A8.75 8.75 0 0 1 26.5 24.5H22V32H15ZM22 13V18.5H26A2.75 2.75 0 0 0 26 13Z"
-        />
-      </svg>
-    </div>
-
-    <header class="step top">
-      <h1>Plinth Works</h1>
-    </header>
-
     <main>
-      <section class="step middle" aria-labelledby="plinth">
-        <h2 id="plinth">Plinth</h2>
-        <p>
-          A plinth is the base a statue or column stands on. Professional web apps and internal tools need one
-          too, and it's the same work every time. Plinth is that base, already built.
-        </p>
-        <ul>
-          <li>Sign-in with OAuth accounts, such as Google</li>
-          <li>Roles, API keys and separate workspaces (multi-tenancy)</li>
-          <li>A record of who changed what, and when</li>
-          <li>Async Python and Postgres in back, React in front</li>
-          <li>Easy for humans and AI agents to understand and build on</li>
-        </ul>
-        <p class="note">Plinth will be open source. The code isn't public yet.</p>
-      </section>
+      <div class="logo">
+        <div class="letter" aria-hidden="true">
+          <svg viewBox="15 7 20.25 25">
+            <path
+              fill="#fff4e6"
+              fill-rule="evenodd"
+              d="M15 7H26.5A8.75 8.75 0 0 1 26.5 24.5H22V32H15ZM22 13V18.5H26A2.75 2.75 0 0 0 26 13Z"
+            />
+          </svg>
+        </div>
 
-      <section class="step ground" aria-labelledby="derby">
+        <header class="step top">
+          <h1>Plinth Works</h1>
+        </header>
+
+        <section class="step middle" aria-labelledby="plinth">
+          <h2 id="plinth">Plinth</h2>
+          <p>
+            A plinth is the base a statue or column stands on. Professional web apps and internal tools need one
+            too, and it's the same work every time. Plinth is that base, already built.
+          </p>
+          <ul>
+            <li>Sign-in with OAuth accounts, such as Google</li>
+            <li>Roles, API keys and separate workspaces (multi-tenancy)</li>
+            <li>A record of who changed what, and when</li>
+            <li>Async Python and Postgres in back, React in front</li>
+            <li>Easy for humans and AI agents to understand and build on</li>
+          </ul>
+          <p class="note">Plinth will be open source. The code isn't public yet.</p>
+        </section>
+
+      </div>
+
+      <section class="derby" aria-labelledby="derby">
         <h2 id="derby">Junk Drawer Derby</h2>
         <img
           class="scene"
