@@ -56,16 +56,19 @@
       }
       .masthead a {
         align-items: center;
+        color: var(--cream);
         display: inline-flex;
-        font-weight: 600;
-        gap: 0.625rem;
+        /* Large, since cream on orange is only readable at this size and up. */
+        font: 600 1.5rem / 1 "Space Grotesk", system-ui, sans-serif;
+        gap: 0.75rem;
+        letter-spacing: -0.02em;
         text-decoration: none;
       }
       .masthead a:hover {
         text-decoration: underline;
       }
       .masthead svg {
-        height: 1.5rem;
+        height: 2.5rem;
       }
       .masthead h1 {
         color: var(--cream);
@@ -271,11 +274,11 @@
     <header class="masthead">
       <div class="wrap">
         <a href="/">
-          <svg viewBox="15 7 20.25 25" aria-hidden="true">
+          <svg viewBox="7 7 34 34.5" aria-hidden="true">
             <path
               fill="#fff4e6"
               fill-rule="evenodd"
-              d="M15 7H26.5A8.75 8.75 0 0 1 26.5 24.5H22V32H15ZM22 13V18.5H26A2.75 2.75 0 0 0 26 13Z"
+              d="M15 7H26.5A8.75 8.75 0 0 1 26.5 24.5H22V32H37V36.5H41V41.5H7V36.5H11V32H15ZM22 13V18.5H26A2.75 2.75 0 0 0 26 13Z"
             />
           </svg>
           Plinth Works
