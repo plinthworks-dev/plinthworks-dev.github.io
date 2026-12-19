@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How Plinth is built</title>
-    <meta name="description" content="Plinth's engineering choices: why each one is there, what it costs, and when to choose something else. With measurements." />
+    <title>How PlinthWorks is built</title>
+    <meta name="description" content="PlinthWorks' engineering choices: why each one is there, what it costs, and when to choose something else. With measurements." />
     <meta name="theme-color" content="#e8590c" />
-    <meta property="og:title" content="How Plinth is built" />
+    <meta property="og:title" content="How PlinthWorks is built" />
     <meta property="og:description" content="Each choice, what it costs, and when to choose something else. With measurements." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://plinthworks.dev/architecture" />
@@ -281,9 +281,9 @@
               d="M15 7H26.5A8.75 8.75 0 0 1 26.5 24.5H22V32H37V36.5H41V41.5H7V36.5H11V32H15ZM22 13V18.5H26A2.75 2.75 0 0 0 26 13Z"
             />
           </svg>
-          Plinth Works
+          PlinthWorks
         </a>
-        <h1>How Plinth is built</h1>
+        <h1>How PlinthWorks is built</h1>
         <p>
           Why each choice is there, what it costs, and when to pick something else. The numbers are measured, and the
           last section says how.
@@ -316,7 +316,7 @@
       <section aria-labelledby="shape">
         <h2 id="shape">One app, split inside</h2>
         <p>
-          Plinth is a modular monolith. One container serves the React app and the API, and one Postgres database holds
+          PlinthWorks is a modular monolith. One container serves the React app and the API, and one Postgres database holds
           the data. There is no message queue, cache or second service until something needs one.
         </p>
         <figure>
@@ -418,7 +418,7 @@
         </div>
         <p>
           The last row is the trap. Async doesn’t help if code holds one of 10 database connections while the AI thinks, so
-          Plinth’s rule is to let go of it first.
+          PlinthWorks’ rule is to let go of it first.
         </p>
         <p>
           More threads would fix the middle row until memory runs out. With 1,000 calls waiting on a server with 256 MB,
@@ -460,7 +460,7 @@
         <h3>That may change</h3>
         <p>
           Python now has a supported build without the one-thread-at-a-time lock, called the GIL. On it, the sync version
-          reached 4,230 quick queries a second and overtook async. Plinth’s tests pass on it, but its Postgres driver
+          reached 4,230 quick queries a second and overtook async. PlinthWorks’ tests pass on it, but its Postgres driver
           doesn’t officially support it yet. Waiting on AI calls would still favor async.
         </p>
         <div class="trade">
@@ -596,16 +596,16 @@
             organization already has.
           </li>
           <li>
-            AI agents co-wrote 417 of Plinth’s 454 commits so far, across 90 pull requests in 25 days.
+            AI agents co-wrote 417 of PlinthWorks’ 454 commits so far, across 90 pull requests in 25 days.
           </li>
           <li>
-            In December an agent upgraded Plinth’s packages. The new version of Sentry had quietly stopped reporting
+            In December an agent upgraded PlinthWorks’ packages. The new version of Sentry had quietly stopped reporting
             server crashes. A test failed within seconds, and the agent fixed it before anyone reviewed the change.
           </li>
         </ul>
         <h3>Against it</h3>
         <ul>
-          <li>Nobody built the same app without these practices, so Plinth’s own story proves nothing.</li>
+          <li>Nobody built the same app without these practices, so PlinthWorks’ own story proves nothing.</li>
           <li>
             Instruction files for agents have mixed evidence.
             <a href="https://arxiv.org/abs/2601.20404">One study</a> saw agents finish 29% sooner with them.
@@ -614,7 +614,7 @@
           </li>
         </ul>
         <p>
-          Plinth’s answer is to keep its instruction file to rules an agent can’t guess, and to back the important ones
+          PlinthWorks’ answer is to keep its instruction file to rules an agent can’t guess, and to back the important ones
           with tests.
         </p>
       </section>
@@ -642,7 +642,7 @@
 
       <section aria-labelledby="missing">
         <h2 id="missing">What’s missing</h2>
-        <p>Plinth isn’t finished. These are the gaps that matter most today.</p>
+        <p>PlinthWorks isn’t finished. These are the gaps that matter most today.</p>
         <ul>
           <li>
             <strong>No background tasks.</strong> A long job has to finish inside one request. Tasks, and hooks for AI
@@ -679,7 +679,7 @@
       </section>
 
       <footer class="soft">
-        <a href="/">Plinth Works</a> · Plinth will be open source. The code isn’t public yet.
+        <a href="/">Home</a> · PlinthWorks will be open source. The code isn’t public yet.
       </footer>
     </main>
   </body>
