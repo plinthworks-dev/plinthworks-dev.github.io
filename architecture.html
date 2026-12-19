@@ -502,6 +502,16 @@
             apart.
           </p>
         </div>
+        <h3>Switching later is a contained change</h3>
+        <p>
+          Every query gets its workspace from one function. To share tables, that function tells Postgres which workspace
+          is asking, and Postgres filters the rows itself. We tried it in a throwaway copy: the game’s own queries didn’t
+          change at all. Three sign-in and role queries did, along with the history trigger. 1,258 of 1,289 tests passed,
+          and nearly all the rest were testing the separate schemas themselves.
+        </p>
+        <p>
+          The real work would be the migrations, and moving existing data into the shared tables.
+        </p>
       </section>
 
       <section aria-labelledby="feedback">
